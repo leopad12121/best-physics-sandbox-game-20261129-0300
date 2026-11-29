@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantilever — Build &amp; Break Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">CANTILEVER</span>
+      <span class="tagline">build it &middot; break it &middot; cross the gap</span>
+    </div>
+    <nav id="modes" aria-label="Challenge">
+      <button data-mode="gap" class="mode active" type="button">1 · Span the Gap</button>
+      <button data-mode="tower" class="mode" type="button">2 · Topple the Tower</button>
+      <button data-mode="free" class="mode" type="button">3 · Free Build</button>
+    </nav>
+    <div id="stats">
+      <span id="stat-parts">Parts 0</span>
+      <span id="stat-score">Score 0</span>
+      <span id="stat-time">00:00</span>
+      <button id="btn-sound" type="button" title="Toggle sound (M)">♪ on</button>
+    </div>
+  </header>
+
+  <aside id="toolbar" aria-label="Build toolbar">
+    <div class="tool-title">BUILD</div>
+    <button class="tool active" data-tool="beam" type="button"><b>▬ Beam</b><i>drag joint to joint · 1</i></button>
+    <button class="tool" data-tool="strut" type="button"><b>╲ Strut</b><i>light diagonal · 2</i></button>
+    <button class="tool" data-tool="wheel" type="button"><b>◉ Wheel</b><i>click to roll · 3</i></button>
+    <button class="tool" data-tool="thruster" type="button"><b>➤ Thruster</b><i>click a joint · 4</i></button>
+    <button class="tool" data-tool="ball" type="button"><b>● Heavy ball</b><i>click to drop · 5</i></button>
+    <button class="tool" data-tool="bomb" type="button"><b>✹ Bomb</b><i>click to blast · 6</i></button>
+    <button class="tool" data-tool="erase" type="button"><b>⌫ Eraser</b><i>drag to remove · 7</i></button>
+    <button class="tool" data-tool="grab" type="button"><b>✥ Grab</b><i>drag parts · G</i></button>
+    <div class="tool-sep"></div>
+    <button class="tool action" id="btn-play" type="button"><b>⏸ Pause</b><i>Space / P</i></button>
+    <button class="tool action" id="btn-restart" type="button"><b>↺ Restart</b><i>R</i></button>
+    <button class="tool action" id="btn-gravity" type="button"><b>↓ Gravity</b><i>on · V</i></button>
+    <button class="tool action" id="btn-wind" type="button"><b>≋ Wind</b><i>calm · W</i></button>
+    <div class="tool-sep"></div>
+    <div id="budget">Budget <b id="budget-used">0</b> / <b id="budget-max">60</b> parts</div>
+    <div id="goal-box">
+      <div class="goal-title">GOAL</div>
+      <div id="goal-text">Build a bridge across the gap and roll the payload crate to the flag.</div>
+      <div id="goal-progress">Payload: 0%</div>
+    </div>
+  </aside>
+
+  <div id="banner" class="hidden"></div>
+  <div id="hintbar">Drag with the Beam tool to connect joints · beams glow red before they snap · Space pauses · R restarts</div>
+  <div id="toast" class="hidden"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
