@@ -1,0 +1,74 @@
+/* Cantilever — layout and look. Dark slate yard, warm timber, steel blue accents. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #10151d; }
+body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: #e8eef5; }
+#stage { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+#topbar {
+  position: absolute; top: 0; left: 0; right: 0; height: 52px;
+  display: flex; align-items: center; gap: 18px; padding: 0 14px;
+  background: rgba(13, 18, 27, 0.92); border-bottom: 2px solid #2b3648;
+  z-index: 5; user-select: none;
+}
+.brand .logo { font-size: 22px; font-weight: 900; letter-spacing: 3px; color: #ffb454; }
+.brand .tagline { font-size: 11px; color: #8fa3b8; letter-spacing: 1px; margin-left: 8px; }
+#modes { display: flex; gap: 6px; margin-left: auto; }
+.mode {
+  background: #1c2635; color: #c7d3e0; border: 1px solid #33445c; border-radius: 6px;
+  padding: 7px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.mode:hover { border-color: #ffb454; color: #fff; }
+.mode.active { background: #ffb454; color: #1a1206; border-color: #ffb454; }
+#stats { display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 600; color: #c7d3e0; }
+#stats span { white-space: nowrap; }
+#btn-sound {
+  background: #1c2635; color: #c7d3e0; border: 1px solid #33445c; border-radius: 6px;
+  padding: 6px 10px; font-size: 13px; cursor: pointer;
+}
+
+#toolbar {
+  position: absolute; top: 62px; left: 10px; width: 168px; z-index: 5;
+  background: rgba(13, 18, 27, 0.92); border: 2px solid #2b3648; border-radius: 10px;
+  padding: 10px 8px; user-select: none;
+}
+.tool-title { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #8fa3b8; padding: 0 4px 6px; }
+.tool {
+  display: block; width: 100%; text-align: left; margin-bottom: 5px;
+  background: #1c2635; color: #e8eef5; border: 1px solid #33445c; border-radius: 7px;
+  padding: 7px 9px; cursor: pointer; line-height: 1.25;
+}
+.tool b { display: block; font-size: 14px; }
+.tool i { display: block; font-style: normal; font-size: 10.5px; color: #8fa3b8; }
+.tool:hover { border-color: #ffb454; }
+.tool.active { background: #ffb454; border-color: #ffb454; color: #1a1206; }
+.tool.active i { color: #5c3d10; }
+.tool.action b { font-size: 13px; }
+.tool-sep { height: 1px; background: #2b3648; margin: 8px 2px; }
+#budget { font-size: 12px; color: #c7d3e0; padding: 2px 4px 6px; }
+#budget b { color: #ffb454; }
+#goal-box { background: #14202f; border: 1px solid #2b4a68; border-radius: 7px; padding: 8px; }
+.goal-title { font-size: 10px; font-weight: 800; letter-spacing: 2px; color: #6fc3ff; }
+#goal-text { font-size: 12px; line-height: 1.4; color: #d7e5f2; margin: 4px 0 6px; }
+#goal-progress { font-size: 12px; font-weight: 700; color: #8be28b; }
+
+#banner {
+  position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%);
+  z-index: 6; text-align: center; pointer-events: none;
+  background: rgba(13, 18, 27, 0.94); border: 3px solid #ffb454; border-radius: 14px;
+  padding: 22px 38px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+#banner h2 { font-size: 34px; letter-spacing: 2px; color: #ffb454; }
+#banner p { font-size: 15px; color: #e8eef5; margin-top: 6px; }
+#banner .sub { font-size: 12px; color: #8fa3b8; margin-top: 8px; }
+#hintbar {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+  z-index: 5; background: rgba(13, 18, 27, 0.88); border: 1px solid #2b3648; border-radius: 20px;
+  padding: 7px 16px; font-size: 12.5px; color: #aebfce; white-space: nowrap; user-select: none;
+}
+#toast {
+  position: absolute; top: 62px; right: 12px; z-index: 6;
+  background: rgba(13, 18, 27, 0.95); border: 1px solid #ffb454; border-radius: 8px;
+  padding: 9px 14px; font-size: 13px; font-weight: 600; color: #ffd9a0;
+}
+.hidden { display: none !important; }
